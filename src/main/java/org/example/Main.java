@@ -1,7 +1,6 @@
 package org.example;
 
-import org.example.config.MyConfig;
-import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+import org.springframework.context.support.ClassPathXmlApplicationContext;
 
 /// Ioc Container - 2 ta vazifa
 // 1-Maxsus classlardn maxsus obyekt olish (Ioc)
@@ -9,12 +8,12 @@ import org.springframework.context.annotation.AnnotationConfigApplicationContext
 public class Main {
     public static void main(String[] args) {
         /// Wu bn ixtiyori joyda object yaratmadan myBean dan foydalanib ketsak bolaveradi
-        AnnotationConfigApplicationContext context = new AnnotationConfigApplicationContext(MyConfig.class); // IoC container
+        ClassPathXmlApplicationContext context = new ClassPathXmlApplicationContext("ioc-settings.xlm"); // IoC container
         MyBean myBean = context.getBean(MyBean.class); // Maxsus classdan maxsus object
         myBean.hi();
 
-        MyBean2 myBean2 = context.getBean(MyBean2.class);
-        myBean2.hi();
+//        MyBean2 myBean2 = context.getBean(MyBean2.class);
+//        myBean2.hi();
 
     }
 }
