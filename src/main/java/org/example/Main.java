@@ -8,12 +8,12 @@ import org.springframework.context.support.ClassPathXmlApplicationContext;
 public class Main {
     public static void main(String[] args) {
         /// Wu bn ixtiyori joyda object yaratmadan myBean dan foydalanib ketsak bolaveradi
-        ClassPathXmlApplicationContext context = new ClassPathXmlApplicationContext("ioc-settings.xlm"); // IoC container
+        ClassPathXmlApplicationContext context = new ClassPathXmlApplicationContext("ioc-settings.xml"); // IoC container
         MyBean myBean = context.getBean(MyBean.class); // Maxsus classdan maxsus object
         myBean.hi();
 
-//        MyBean2 myBean2 = context.getBean(MyBean2.class);
-//        myBean2.hi();
+        MyBean2 myBean2 = context.getBean(MyBean2.class);
+        myBean2.hi();
 
     }
 }
