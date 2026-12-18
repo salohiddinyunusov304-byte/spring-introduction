@@ -15,5 +15,13 @@ public class Main {
         MyBean2 myBean2 = context.getBean(MyBean2.class);
         myBean2.hi();
 
+        Person person = context.getBean(Person.class);
+        System.out.println(person);
+
+        BaseDao baseDao = context.getBean(BaseDao.class);
+        System.out.println(baseDao);
+
+        context.close(); // barcha bean lar kill qilinadi
+
     }
 }

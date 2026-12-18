@@ -1,7 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <beans xmlns="http://www.springframework.org/schema/beans"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+       xmlns:c="http://www.springframework.org/schema/c"
+       xmlns:p="http://www.springframework.org/schema/p"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="
+           http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+           http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd">
+
+    <context:property-placeholder location="classpath:application.properties"/>
     <bean id="myBean" class="org.example.MyBean" /> <!--MyBean ni bean sifatida elon qilish-->
 
 <!--    DI-->
@@ -9,4 +16,39 @@
         <constructor-arg name="myBean1" ref="myBean"/>
     </bean>
 
-</beans>
+<!--    Personni bean qilish-->
+<!--    <bean id="person" class="org.example.Person"-->
+<!--          factory-method="getInstance"-->
+<!--          init-method="init"-->
+<!--          destroy-method="destroy">-->
+
+<!--        <constructor-arg name="fullName" value="Eshmat Toshmatov" />-->
+<!--        <constructor-arg name="age" value="18" />-->
+<!--        <property name="fullName" value="Ali Aliyev"/>-->
+<!--        <property name="age" value="18"/>-->
+<!--    </bean>-->
+
+    <bean id="person" class="org.example.Person"
+          factory-method="getInstance"
+          init-method="init"
+          destroy-method="destroy"
+            p:fullName="Eshamt Ali"
+            p:age="18"
+        >
+        <property name="nickNames">
+            <list>
+                <value>White Developer</value>
+                <value>Hacker</value>
+            </list>
+        </property>
+    </bean>
+
+    <bean id="baseDao" class="org.example.BaseDao"
+          c:url="${database.url}"
+          c:db="${database.db}"
+          c:user="${database.user}"
+          c:password="${database.password}"
+          c:driver="${database.driver}"
+    />
+
+    </beans>
