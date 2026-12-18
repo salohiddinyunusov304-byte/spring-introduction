@@ -9,7 +9,7 @@ import org.springframework.context.annotation.Configuration;
 public class MyConfig {
 
     // DI amalga oshirish java configda
-    @Bean
+    @Bean(name = "myBean", initMethod = "init", destroyMethod = "destroy")
     public MyBean myBean() {
         return new MyBean();
     }

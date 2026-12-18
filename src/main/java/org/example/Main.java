@@ -16,5 +16,7 @@ public class Main {
         MyBean2 myBean2 = context.getBean(MyBean2.class);
         myBean2.hi();
 
+        context.close();
+
     }
 }
