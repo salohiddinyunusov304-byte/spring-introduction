@@ -24,6 +24,8 @@ public class Main {
         Person person = context.getBean(Person.class);
         System.out.println(person);
 
+
+
         context.close();
 
     }
